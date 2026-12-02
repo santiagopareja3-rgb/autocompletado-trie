@@ -1,0 +1,11 @@
+diccionario_es.txt
+------------------
+54.029 palabras en español (una por línea, UTF-8, con tildes y ñ).
+
+Origen: lista de palabras base del diccionario ortográfico en español de
+LibreOffice / Apache OpenOffice (proyecto RLA-ES, https://github.com/sbosio/rla-es),
+distribuido en el paquete npm "dictionary-es".
+Licencia del diccionario original: GPL-3.0 o LGPL-3.0 o MPL-1.1.
+
+Se tomaron solo las palabras en minúsculas formadas por letras del español
+(sin nombres propios, siglas ni las reglas de afijos de Hunspell).

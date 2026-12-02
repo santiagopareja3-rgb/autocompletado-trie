@@ -1,0 +1,18 @@
+# Visual Studio / VS Code
+.vs/
+x64/
+x86/
+Debug/
+Release/
+out/
+*.user
+*.suo
+*.exe
+*.obj
+*.pdb
+*.ilk
+# CMake
+build/
+CMakeSettings.json
+# Resultados generados al ejecutar
+resultados_benchmark.csv
