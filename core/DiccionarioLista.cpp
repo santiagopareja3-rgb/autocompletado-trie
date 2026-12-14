@@ -1,4 +1,4 @@
-// core/DiccionarioLista.cpp
+
 #include "DiccionarioLista.h"
 #include "Texto.h"
 
@@ -12,7 +12,7 @@ DiccionarioLista::~DiccionarioLista() {
     }
 }
 
-// O(1) + O(m) para calcular la clave.
+
 bool DiccionarioLista::insertar(const std::string& palabra) {
     std::string clave = normalizarClave(palabra);
     if (clave.empty()) return false;
@@ -27,7 +27,7 @@ bool DiccionarioLista::insertar(const std::string& palabra) {
     return true;
 }
 
-// O(n·m): compara contra TODAS las palabras.
+
 bool DiccionarioLista::contiene(const std::string& palabra) const {
     std::string clave = normalizarClave(palabra);
     for (Nodo* actual = primero; actual != nullptr; actual = actual->siguiente) {
@@ -36,7 +36,7 @@ bool DiccionarioLista::contiene(const std::string& palabra) const {
     return false;
 }
 
-// O(n·m): revisa si CADA palabra empieza con el prefijo.
+
 int DiccionarioLista::contarConPrefijo(const std::string& prefijo) const {
     std::string clave = normalizarClave(prefijo);
     int total = 0;
@@ -46,7 +46,7 @@ int DiccionarioLista::contarConPrefijo(const std::string& prefijo) const {
     return total;
 }
 
-// O(n·m) en el peor caso. Salen en el orden del archivo (alfabético).
+
 void DiccionarioLista::sugerir(const std::string& prefijo, int maximo, ListaPalabras& salida) const {
     std::string clave = normalizarClave(prefijo);
     for (Nodo* actual = primero; actual != nullptr && salida.tamano() < maximo;

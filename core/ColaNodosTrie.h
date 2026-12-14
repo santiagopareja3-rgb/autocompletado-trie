@@ -1,9 +1,4 @@
-// core/ColaNodosTrie.h
-// Cola FIFO enlazada de punteros a nodos del trie.
-// Se usa para recorrer el trie por NIVELES (BFS) al generar sugerencias:
-// así primero salen las palabras más CORTAS, que es lo que espera quien escribe.
-//   encolar    -> O(1)
-//   desencolar -> O(1)
+
 #pragma once
 #include "NodoTrie.h"
 
@@ -26,7 +21,7 @@ public:
     ColaNodosTrie& operator=(const ColaNodosTrie&) = delete;
 
     void encolar(const NodoTrie* nodo);
-    const NodoTrie* desencolar();   // nullptr si está vacía
+    const NodoTrie* desencolar();   
     bool estaVacia() const;
     int tamano() const;
 };

@@ -20,5 +20,5 @@ add_executable(autocompletado
     ui/Menu.cpp
 )
 
-# Copia el diccionario junto al ejecutable
+
 configure_file(datos/diccionario_es.txt ${CMAKE_CURRENT_BINARY_DIR}/datos/diccionario_es.txt COPYONLY)

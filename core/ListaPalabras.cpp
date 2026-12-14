@@ -1,4 +1,4 @@
-// core/ListaPalabras.cpp
+
 #include "ListaPalabras.h"
 
 ListaPalabras::ListaPalabras() : primero(nullptr), ultimo(nullptr), cantidad(0) {}
@@ -27,7 +27,7 @@ bool ListaPalabras::contiene(const std::string& palabra) const {
     return false;
 }
 
-// Libera todos los nodos. Sin esto habría fuga de memoria.
+
 void ListaPalabras::vaciar() {
     while (primero != nullptr) {
         Nodo* aBorrar = primero;

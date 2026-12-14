@@ -1,10 +1,9 @@
-// core/ColaNodosTrie.cpp
+
 #include "ColaNodosTrie.h"
 
 ColaNodosTrie::ColaNodosTrie() : frente(nullptr), final(nullptr), cantidad(0) {}
 
-// Libera solo los nodos DE LA COLA. Los nodos del trie no le pertenecen
-// a la cola (son del trie), por eso no se borran aquí.
+
 ColaNodosTrie::~ColaNodosTrie() {
     while (frente != nullptr) {
         Nodo* aBorrar = frente;

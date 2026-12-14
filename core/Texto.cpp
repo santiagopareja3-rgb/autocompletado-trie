@@ -1,34 +1,32 @@
-// core/Texto.cpp
+
 #include "Texto.h"
 
 namespace {
 
-const unsigned char PREFIJO_LATINO = 0xC3;   // primer byte de á é í ó ú ü ñ (y sus mayúsculas)
+const unsigned char PREFIJO_LATINO = 0xC3;   
 
 bool esMayusculaAscii(unsigned char c) { return c >= 'A' && c <= 'Z'; }
 bool esMinusculaAscii(unsigned char c) { return c >= 'a' && c <= 'z'; }
 
-// Segundo byte de una vocal con tilde o diéresis (ya en minúscula) -> vocal sin tilde.
-// Devuelve 0 si no es una vocal con tilde.
+
 char vocalSinTilde(unsigned char segundo) {
     switch (segundo) {
-        case 0xA1: return 'a';   // á
-        case 0xA9: return 'e';   // é
-        case 0xAD: return 'i';   // í
-        case 0xB3: return 'o';   // ó
-        case 0xBA: return 'u';   // ú
-        case 0xBC: return 'u';   // ü
+        case 0xA1: return 'a';   
+        case 0xA9: return 'e';   
+        case 0xAD: return 'i';   
+        case 0xB3: return 'o';   
+        case 0xBA: return 'u';   
+        case 0xBC: return 'u';   
     }
     return 0;
 }
 
-// En UTF-8 las mayúsculas latinas (À..Þ) van de 0xC3 0x80 a 0xC3 0x9E,
-// y su minúscula está exactamente 0x20 más adelante (0xC3 0xA0 .. 0xC3 0xBE).
+
 bool esSegundoByteMayuscula(unsigned char segundo) {
-    return segundo >= 0x80 && segundo <= 0x9E && segundo != 0x97;   // 0x97 es '×', no es letra
+    return segundo >= 0x80 && segundo <= 0x9E && segundo != 0x97;   
 }
 
-}  // namespace
+}  
 
 std::string aMinusculas(const std::string& texto) {
     std::string resultado = texto;
@@ -41,7 +39,7 @@ std::string aMinusculas(const std::string& texto) {
             if (esSegundoByteMayuscula(segundo)) {
                 resultado[i + 1] = static_cast<char>(segundo + 0x20);
             }
-            i++;   // ya se procesó el segundo byte
+            i++;   
         }
     }
     return resultado;
@@ -57,9 +55,9 @@ std::string normalizarClave(const std::string& texto) {
             unsigned char segundo = static_cast<unsigned char>(minus[i + 1]);
             char vocal = vocalSinTilde(segundo);
             if (vocal != 0) {
-                clave += vocal;          // á -> a (pasa de 2 bytes a 1)
+                clave += vocal;          
             } else {
-                clave += minus[i];       // ñ y otras letras: se dejan igual
+                clave += minus[i];       
                 clave += minus[i + 1];
             }
             i++;
@@ -90,7 +88,7 @@ bool esPalabraValida(const std::string& palabra) {
         if (esMinusculaAscii(c)) continue;
         if (c == PREFIJO_LATINO && i + 1 < palabra.size()) {
             unsigned char segundo = static_cast<unsigned char>(palabra[i + 1]);
-            if (vocalSinTilde(segundo) != 0 || segundo == 0xB1) {   // vocal con tilde/diéresis o ñ
+            if (vocalSinTilde(segundo) != 0 || segundo == 0xB1) {  
                 i++;
                 continue;
             }
@@ -101,7 +99,7 @@ bool esPalabraValida(const std::string& palabra) {
 }
 
 std::string asegurarUtf8(const std::string& texto) {
-    // 1) ¿Ya es UTF-8 válido? Se revisa que cada secuencia multibyte esté completa.
+    
     bool esUtf8 = true;
     for (size_t i = 0; i < texto.size() && esUtf8;) {
         unsigned char c = static_cast<unsigned char>(texto[i]);
@@ -123,7 +121,7 @@ std::string asegurarUtf8(const std::string& texto) {
     }
     if (esUtf8) return texto;
 
-    // 2) No es UTF-8: se interpreta como Latin-1 y cada byte >= 0x80 se vuelve 2 bytes.
+    
     std::string resultado;
     resultado.reserve(texto.size() * 2);
     for (size_t i = 0; i < texto.size(); i++) {
