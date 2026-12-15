@@ -1,7 +1,4 @@
-// main.cpp
-// Punto de entrada. Crea el servicio, carga el diccionario, lanza el menú y,
-// al final, verifica fugas de memoria con _CrtDumpMemoryLeaks
-// (compilador de Microsoft, modo Debug).
+
 
 #if defined(_MSC_VER) && defined(_DEBUG)
 #define _CRTDBG_MAP_ALLOC
@@ -15,12 +12,11 @@
 
 int main() {
 #if defined(_MSC_VER) && defined(_DEBUG)
-    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF);   // activa el seguimiento de memoria
+    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF);  
 #endif
     Menu::configurarConsola();
 
-    {   // Bloque propio: al cerrar la llave se destruyen 'servicio' y 'menu'
-        // y se libera toda su memoria ANTES de revisar fugas.
+    {   
         bool usarTrie = Menu::preguntarUsarTrie();
         ServicioAutocompletado servicio(usarTrie);
         Menu menu(servicio);
